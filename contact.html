@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Syntax Logica</title>
+  
+  <link rel="stylesheet" href="css/index.css?v=2">
+  
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding: 0 0 8rem 0;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+    }
+
+    /* Left Column */
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .social-icons img {
+      width: 24px;
+      height: 24px;
+      filter: invert(1);
+    }
+
+    .contact-left h3 {
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+
+    .contact-left > p {
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-left a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Form Styles */
+    .contact-form {
+      margin-bottom: 4rem;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    
+    .contact-form .sub-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: #222;
+      border: none;
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      font-size: 0.9rem;
+    }
+    
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 1px solid #555;
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Right Column (Right Aligned) */
+    .founders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      text-align: right;
+      margin-bottom: 4rem;
+    }
+
+    .founder-block h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .founder-block p {
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+    }
+    
+    .founder-block a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .address-block {
+      text-align: right;
+      font-size: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 250px;
+      background: #222;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(100%) invert(90%) contrast(80%); /* Dark mode styling for maps */
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Syntax Logica</a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="our-work.html">Our Work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="contact-grid">
+      <!-- Left Column -->
+      <div class="contact-left">
+        <div class="social-icons">
+          <!-- Placeholder SVG for IG and LinkedIn -->
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </div>
+
+        <h3>Please fill out the form below to request a quote for a project, inquire about a collaboration, or simply say hello.</h3>
+        
+        <p><a href="mailto:studio@syntaxlogica.com">studio@syntaxlogica.com</a></p>
+
+        <form class="contact-form" name="contact" method="POST" data-netlify="true">
+          <label>Name</label>
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="form-group">
+              <label class="sub-label">First Name <span style="color:#666;">(required)</span></label>
+              <input type="text" name="first-name" required>
+            </div>
+            <div class="form-group">
+              <label class="sub-label">Last Name <span style="color:#666;">(required)</span></label>
+              <input type="text" name="last-name" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="sub-label" style="font-size:0.75rem; color:#fff; font-weight:700;">Email <span style="color:#666; font-weight:400;">(required)</span></label>
+            <input type="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label class="sub-label" style="font-size:0.75rem; color:#fff; font-weight:700;">Is there anything else you'd like us to know?</label>
+            <textarea name="message"></textarea>
+          </div>
+
+          <button type="submit" class="btn-pill" style="margin-top: 1rem;">Submit</button>
+        </form>
+
+        <h3 style="font-size: 1.1rem;">For career opportunities, send your portfolio here.</h3>
+        <p><a href="mailto:jobs@syntaxlogica.com">jobs@syntaxlogica.com</a></p>
+      </div>
+
+      <!-- Right Column -->
+      <div class="contact-right">
+        <div class="founders-grid">
+          <div class="founder-block">
+            <h4>MILAN</h4>
+            <p style="color: #fff;">TAEK OH</p>
+            <p style="margin-bottom: 1.5rem;">Co-founder & Director</p>
+            <p><a href="mailto:taek.oh@syntaxlogica.com">taek.oh@syntaxlogica.com</a></p>
+            <p>+39 351 516 9503</p>
+          </div>
+          <div class="founder-block">
+            <h4>SEOUL</h4>
+            <p style="color: #fff;">MYOUNGBO SIM</p>
+            <p style="margin-bottom: 1.5rem;">Co-founder & Director</p>
+            <p><a href="mailto:myoungbo.sim@syntaxlogica.com">myoungbo.sim@syntaxlogica.com</a></p>
+            <p>+82 010 5105 2435</p>
+          </div>
+        </div>
+
+        <div class="address-block">
+          <p>Via Santa Maria, 8</p>
+          <p>20015 Parabiago (MI), ITALY</p>
+        </div>
+
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2794.618037346201!2d8.9482025!3d45.5580004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478693a77a949311%3A0xf5c3e60dd6657904!2sVia%20Santa%20Maria%2C%208%2C%2020015%20Parabiago%20MI%2C%20Italy!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-nav">
+      <a href="about.html">About</a>
+      <a href="our-work.html">Our Work</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-info">
+      <p class="mono" style="font-size: 0.75rem; margin-bottom: 0.5rem; text-transform: uppercase;">MILAN | SEOUL</p>
+      <p>studio@syntaxlogica.com</p>
+    </div>
+  </footer>
+
+</body>
+</html>
